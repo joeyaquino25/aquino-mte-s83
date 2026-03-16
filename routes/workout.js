@@ -11,4 +11,4 @@ router.delete("/deleteWorkout/:id", verify, workoutController.deleteWorkout);
 router.patch("/completeWorkoutStatus/:id", verify, workoutController.completeWorkoutStatus);
 
 
-module.exports = router;
+module.exports = router;  

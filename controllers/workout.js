@@ -5,7 +5,7 @@ module.exports.addWorkout = (req, res) => {
   const newWorkout = new Workout({
     userId: req.user.id,
     name: req.body.name,
-    duration: req.body.duration,
+    duration: req.body.duration, 
     status: "Pending"
   });
 
@@ -99,11 +99,7 @@ module.exports.deleteWorkout = (req, res) => {
 
 // Complete Workout Status
 module.exports.completeWorkoutStatus = (req, res) => {
-  Workout.findOneAndUpdate(
-    { _id: req.params.id, userId: req.user.id },
-    { status: "Completed" },
-    { new: true }
-  )
+  Workout.findOne({ _id: req.params.id, userId: req.user.id })
     .then(result => {
       if (!result) {
         return res.status(404).send({
@@ -111,9 +107,16 @@ module.exports.completeWorkoutStatus = (req, res) => {
         });
       }
 
+      if (result.status === "Pending") {
+        result.status = "Completed";
+      }
+
+      return result.save();
+    })
+    .then(updatedWorkout => {
       return res.status(200).send({
-        message: "Workout status updated successfully",
-        workout: result
+        message: "Workout completed!",
+        workout: updatedWorkout
       });
     })
     .catch(err => {

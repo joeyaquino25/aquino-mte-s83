@@ -8,7 +8,7 @@ const cors = require("cors");
 
 const port = 4000;
 
-const app = express();
+const app = express(); 
 
 app.use(express.json()); //>> middleware
 app.use(express.urlencoded({extended:true}));
@@ -30,4 +30,4 @@ if(require.main === module){
     });
 }
 
-module.exports = {app,mongoose};  
+module.exports = {app,mongoose};   
